@@ -57,7 +57,10 @@ make MXE_TARGETS='i686-w64-mingw32.static x86_64-w64-mingw32.static';
 make MXE_TARGETS='x86_64-w64-mingw32.shared MXE_PLUGIN_DIRS=plugins/gcc10' qt5;
 # GCC
 make BUILD=x86_64-pc-linux-musl MXE_TARGETS='i686-w64-mingw32.static i686-w64-mingw32.shared' gcc
-
+#
+sudo make MXE_TARGETS="i686-w64-mingw32.static" qttools
+sudo make MXE_TARGETS="x86_64-w64-mingw32.static" qttools
+#
 export PATH="${HOME}/workspace/mxe/usr/x86_64-w64-mingw32.static/qt5/bin":$PATH;
 export PKG_CONFIG_PATH="${HOME}/workspace/QtAppVeyor/QtAppVeyor/build";
 export PKG_CONFIG_PATH_i686_w64_mingw32_static="${HOME}/workspace/QtAppVeyor/QtAppVeyor/build";
