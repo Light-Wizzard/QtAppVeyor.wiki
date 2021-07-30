@@ -31,8 +31,9 @@ and my lack of Scripting Knowledge for AppVeyor Scripts in Windows.
 I will break each subject into a GitHub Wiki Page,
 below is an Index.
 
-1. [Cross Compile with MXE](https://github.com/Light-Wizzard/QtAppVeyor/wiki/Cross-Compile-with-MXE)
-2. [Virtual-Machine](https://github.com/Light-Wizzard/QtAppVeyor/wiki/Virtual-Machine)
+1. [Virtual Machine](https://github.com/Light-Wizzard/QtAppVeyor/wiki/Virtual-Machine)
+2. [Programing Style](https://github.com/Light-Wizzard/QtAppVeyor/wiki/Programing-Style)
+3. [Cross Compile with MXE](https://github.com/Light-Wizzard/QtAppVeyor/wiki/Cross-Compile-with-MXE)
 
 It will take me a while to get the Turioal done that explains how to use AppVeyor, 
 I want to have a section that covers some of the commands, 
