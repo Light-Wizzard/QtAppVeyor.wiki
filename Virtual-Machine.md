@@ -1,97 +1,34 @@
-Welcome to the MXE wiki!
-
-# Cross-Compile with MXE
-[MXE mxe.cc](https://mxe.cc/) (M cross environment) is a GNU Makefile that compiles a cross compiler and cross compiles many free libraries such as SDL and Qt.
-
-This is a guild to how I set up my test
+# Virtual Machine
+I do most of my Programming on my Desktop, 
+for years it has been Arch Linux Manjaro,
+you can use whatever Distro you want,
+but I will only cover the Distors I need to work with,
+and in this case, I am using AppVeyor and it uses Ubuntu,
+therefore it will be the only VM I will be talking about.
 
 I will talk about setting up a Virtual Machine using Kernel Virtual Machine or KVM [http://Linux-KVM.org](http://Linux-KVM.org),
-I will only cover running from a Linux Machine,
+I will only cover running it from a Linux Machine,
 I have tried this from a Windows machine, 
 and found that Windows runs better as a Virtual Machine or VM under KVM,
+then the other way around,
 most Windows users are not comfortable with running Linux,
 but the whole point here is to run Ubuntu from a KVM,
 and although we do not need a GUI since we will be doing everything from the Terminal,
 I will set up Ubuntu Mate and install Cinnamon as the Desktop,
 this is so that Windows users are not lost since this is as close to Windows as you will get.
 
-
-
-
-
-My interest in this project, is to see if I can compile Windows applications on a Linux machine,
+My interest in this project, is to see if I can compile Windows applications on a Linux Machine,
 so far I ran into a roadblock on Arch Linux Manjaro with failing dependencies,
-so I have set up 3 versions of Ubuntu for testing in a KVM.
+so I have set up 3 versions of Ubuntu for testing in a KVM,
+the last two LTS versions, and the latest version.
 
-On your local machine, you can compile it, 
-or install it, I will talk about both experiences,
-this takes a long time, so this is not for AppVeyor,
-but your local machine only.
+I will now cover my basic installation on Arch Linux Manjaro,
+the reason I use it is simple, 
+it is a rolling distribution that has bleeding-edge software packages.
 
-```
-# Assumes you have a fold called workspace in the root of your home folder
-
-cd "$HOME"; mkdir -p workspace; cd workspace;
-
-git clone https://github.com/mxe/mxe.git; cd mxe;
-
-# checks, downloads, and update
-
-make check-requirements;
-make download;
-make update;
-# The below command looks like it runs all the commands above
-# This one you need to run to have both x64 and x86
-
-# Static
-make MXE_TARGETS='i686-w64-mingw32.static x86_64-w64-mingw32.static' qt5;
-make MXE_TARGETS='i686-w64-mingw32.static x86_64-w64-mingw32.static';
-# Shared
-make MXE_TARGETS='x86_64-w64-mingw32.shared MXE_PLUGIN_DIRS=plugins/gcc10' qt5;
-# GCC
-make BUILD=x86_64-pc-linux-musl MXE_TARGETS='i686-w64-mingw32.static i686-w64-mingw32.shared' gcc
-#
-sudo make MXE_TARGETS="i686-w64-mingw32.static" qttools
-sudo make MXE_TARGETS="x86_64-w64-mingw32.static" qttools
-#
-export PATH="${HOME}/workspace/mxe/usr/x86_64-w64-mingw32.static/qt5/bin":$PATH;
-export PKG_CONFIG_PATH="${HOME}/workspace/QtAppVeyor/QtAppVeyor/build";
-export PKG_CONFIG_PATH_i686_w64_mingw32_static="${HOME}/workspace/QtAppVeyor/QtAppVeyor/build";
-
-export MXE="${HOME}/workspace/mxe/usr"
-export PATH="$MXE/i686-w64-mingw32.static/bin:$MXE/x86_64-w64-mingw32.static/bin:$MXE/bin:$PATH"
-
-
-# cd to project folder root and run
-cd "${HOME}"/workspace/QtAppVeyor/QtAppVeyor";
-
-# x64
-${HOME}/workspace/mxe/usr/x86_64-w64-mingw32.static/qt5/bin/qmake
-# or Sybolic link
-x86_64-w64-mingw32.static-qmake-qt5
-
-# x86
-${HOME}/workspace/mxe/usr/i686-w64-mingw32.static/qt5/bin/qmake
-# or Sybolic link
-i686-w64-mingw32.static-qmake-qt5
-
-make
-
-# Later you can Update it by doing a
-
-git pull
-
-# Some commands you could run to Clean it up
-make clean
-make clean-junk
-make clean-pkg
-make cleanup-style
-
-```
-
-I did not get this to install on Arch Linux Manjaro, 
-which is my normal Cinnamon Desktop, 
-due to a failure in mingw-w64-libthai which is required by mingw-w64-harfbuzz.
+Currently, I did not get this to install on Arch Linux Manjaro, 
+due to a failure in mingw-w64-libthai which is required by mingw-w64-harfbuzz,
+at some point, this will get fixed.
 
 ```
 Arch Linux
@@ -99,8 +36,8 @@ sudo pacman --noconfirm --needed -S base base-devel multilib-devel cmake make pk
 sudo pacman --noconfirm --needed -S gcc autoconf automake make cmake ruby perl glibc lib32-glibc libc++ autoconf bison flex autogen git texinfo bash zlib;
 sudo pacman --noconfirm --needed -S net-tools inetutils git lib32-openssl openssl clang lib32-clang llvm ninja python patch scons sed shellcheck;
 sudo pacman --noconfirm --needed -S gcc autoconf automake net-tools inetutils doxygen gettext libtool libtiff zlib gd graphicsmagick;
-sudo pacman --noconfirm --needed -S fontconfig freetype2 lib32-fontconfig lib32-freetype2 xorg-fonts-type1 p7zip unzip zip lzip bzip2;
-sudo pacman --noconfirm --needed -S yasm mingw-w64-binutils mingw-w64-crt mingw-w64-gcc mingw-w64-headers mingw-w64-winpthreads autoconf-archive libdatrie;
+sudo pacman --noconfirm --needed -S yasm fontconfig freetype2 lib32-fontconfig lib32-freetype2 xorg-fonts-type1 p7zip unzip zip lzip bzip2;
+sudo pacman --noconfirm --needed -S mingw-w64-binutils mingw-w64-crt mingw-w64-gcc mingw-w64-headers mingw-w64-winpthreads autoconf-archive libdatrie;
 sudo pacman --noconfirm --needed -S base-devel mono mono-tools xterm wine-staging playonlinux winetricks wine-gecko wine-mono zenity unixodbc wine-nine;
 yay --noconfirm --needed -S mingw-w64-libdatrie mingw-w64-configure mingw-w64-bzip2 mingw-w64-zlib fail2ban rsync cppcheck tidy npm;
 sudo winetricks --self-update;
