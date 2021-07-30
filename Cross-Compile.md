@@ -18,7 +18,7 @@ I will talk about MXE, although I have yet to get it to work,
 this page is in hope of finding out how to get it to work.
 
 Index
-1. [MXE]()
+1. [MXE](https://github.com/Light-Wizzard/QtAppVeyor/wiki/Cross-Compile#MXE)
 
 # MXE
 
@@ -139,10 +139,10 @@ sudo apt install -y qemu-guest-agent spice-vdagent
 
 ```
 
-Ubuntu has a repository for this, but this would be to much to install on AppVeyor, although I have not tried it,
+Ubuntu has a repository for this, but this would be too much to install on AppVeyor, although I have not tried it,
 it seems to take a long time to install, around 1843 packages, and of this date,
 this only works in 20.04, and might be that way till the next LTS comes out,
-so use a LTS and do not upgrade the OS till you know you can,
+so use an LTS and do not upgrade the OS till you know you can,
 and it fails on 20.04, I will test it on 18.04.
 
 ```
