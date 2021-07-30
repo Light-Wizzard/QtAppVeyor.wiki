@@ -1,4 +1,26 @@
-## MXE
+# Cross-Compile
+This section deals with Cross-Compiling on your local machine, 
+the reason you would want to do this is to simulate what AppVeyor does on your local machine,
+so I will talk about setting up Kernel Virtual Machine or KVM [http://Linux-KVM.org](http://Linux-KVM.org),
+I will only cover running from a Linux Machine,
+I have tried this from a Windows machine, 
+and found that Windows runs better as a Virtual Machine or VM under KVM,
+most Windows users are not comfortable with running Linux,
+but the whole point here, 
+is to run Ubuntu from a KVM,
+and although we do not need a GUI,
+since we will be doing everything from the Terminal,
+I will set up Ubuntu Mate and install Cinnamon as the Desktop,
+this is so that Windows users are not lost,
+since this is as close to Windows as you will get.
+
+I will talk about MXE, although I have yet to get it to work,
+this page is in hope of finding out how to get it to work.
+
+Index
+1. [MXE]()
+
+# MXE
 
 MXE (M cross environment) is a GNU Makefile that compiles a cross compiler and cross compiles many free libraries such as SDL and Qt.
 
