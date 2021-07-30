@@ -56,7 +56,7 @@ yay --noconfirm --needed -S mingw-w64-boost;
 
 For testing Ubuntu, I used Mate, then upgraded it to Cinnamon, using KVM on Arch Linux Manjaro.
 
-*     Hirsute Hippo 20.10 [https://ubuntu-mate.org/download/amd64/hirsute/](https://ubuntu-mate.org/download/amd64/hirsute/)
+* New Hirsute Hippo 20.10 [https://ubuntu-mate.org/download/amd64/hirsute/](https://ubuntu-mate.org/download/amd64/hirsute/)
 * LTS Focal Fossa   20.04 [https://ubuntu-mate.org/download/amd64/focal/](https://ubuntu-mate.org/download/amd64/focal/)
 * LTS Bionic Beaver 18.04 [https://releases.ubuntu-mate.org/bionic/](https://releases.ubuntu-mate.org/bionic/)
 
