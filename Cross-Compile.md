@@ -163,11 +163,20 @@ sudo apt-get install -y wine;
 # 18 and below
 sudo apt-get install -y wine-stable;
 
-sudo apt-get install -y autoconf automake autopoint bash bison bzip2 flex gcc g++ gettext gperf openssl git binutils cmake make intltool libtool lzip p7zip-full patch perl python3 ruby unzip wget cmake-doc ninja-build;
+# python 2
+sudo apt-get install -y python-dev;
+# python 3
+sudo apt-get install -y python3 python-dev python3-dev;
+sudo apt-get install -y libxml2-dev libxslt1-dev zlib1g-dev python-pip;
+sudo apt-get install -y autoconf automake autopoint bash bison bzip2 flex gcc g++ gettext gperf openssl git binutils cmake make intltool libtool lzip;
+sudo apt-get install -y p7zip-full patch perl ruby unzip wget cmake-doc ninja-build;
 sudo apt-get install -y libffi-dev libltdl-dev libssl-dev libxml-parser-perl pkg-config scons sed xz-utils libgdk-pixbuf2.0-0 libtool-bin;
 sudo apt-get install -y g++-multilib libc6-dev-i386 clang fail2ban rsync cppcheck tidy npm;
-sudo apt-get install -y g++-7-multilib g++-multilib gcc-7-multilib gcc-multilib lib32asan4 lib32atomic1 lib32cilkrts5 lib32gcc-7-dev lib32gcc1 lib32gomp1 lib32itm1 lib32mpx2 lib32quadmath0 lib32stdc++-7-dev lib32stdc++6 lib32ubsan0
-sudo apt-get install -y libc6-dev-i386 libc6-dev-x32 libc6-i386 libc6-x32 libx32asan4 libx32atomic1 libx32cilkrts5 libx32gcc-7-dev libx32gomp1 libx32itm1 libx32quadmath0 libx32stdc++-7-dev libx32stdc++6 libx32ubsan0
+sudo apt-get install -y g++-7-multilib g++-multilib gcc-7-multilib gcc-multilib lib32asan4 lib32atomic1 lib32cilkrts5 lib32gcc-7-dev lib32gcc1;
+sudo apt-get install -y lib32gomp1 lib32itm1 lib32mpx2 lib32quadmath0 lib32stdc++-7-dev lib32stdc++6 lib32ubsan0;
+sudo apt-get install -y libc6-dev-i386 libc6-dev-x32 libc6-i386 libc6-x32 libx32asan4 libx32atomic1 libx32cilkrts5 libx32gcc-7-dev;
+sudo apt-get install -y libx32gomp1 libx32itm1 libx32quadmath0 libx32stdc++-7-dev libx32stdc++6 libx32ubsan0;
+
 
 
 # Failed on 21.01, 20.04, and 18.04
