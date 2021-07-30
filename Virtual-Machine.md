@@ -30,7 +30,7 @@ Currently, I did not get this to install on Arch Linux Manjaro,
 due to a failure in mingw-w64-libthai which is required by mingw-w64-harfbuzz,
 at some point, this will get fixed.
 
-```
+```bash
 Arch Linux
 sudo pacman --noconfirm --needed -S base base-devel multilib-devel cmake make pkg-config wget gperf icu harfbuzz harfbuzz-icu mesa lib32-mesa;
 sudo pacman --noconfirm --needed -S gcc autoconf automake make cmake ruby perl glibc lib32-glibc libc++ autoconf bison flex autogen git texinfo bash zlib;
@@ -60,8 +60,7 @@ For testing Ubuntu, I used Mate, then upgraded it to Cinnamon, using KVM on Arch
 * LTS Focal Fossa   20.04 [https://ubuntu-mate.org/download/amd64/focal/](https://ubuntu-mate.org/download/amd64/focal/)
 * LTS Bionic Beaver 18.04 [https://releases.ubuntu-mate.org/bionic/](https://releases.ubuntu-mate.org/bionic/)
 
-```
-
+```bash
 # Add Cinnamon, and remember to change to it on login, the icon to the upper right.
 
 sudo apt install -y cinnamon-desktop-environment lightdm
@@ -78,7 +77,7 @@ this only works in 20.04, and might be that way till the next LTS comes out,
 so use an LTS and do not upgrade the OS till you know you can,
 and it fails on 20.04, I will test it on 18.04.
 
-```
+```bash
 # Note: I have seen "bash: - : invalid option" on Ubuntu 20.04, but it still runs the commands, run the below.
 if [ ! -f ~/.bash_aliases ]; then touch ~/.bash_aliases; fi; echo "alias python=python2;" >> ~/.bash_aliases; alias python=python3;
 if [ -f /usr/bin/python2 ]; then sudo ln -s /usr/bin/python2 /usr/bin/python; fi
@@ -110,8 +109,6 @@ sudo apt-get install -y lib32gomp1 lib32itm1 lib32mpx2 lib32quadmath0 lib32stdc+
 sudo apt-get install -y libc6-dev-i386 libc6-dev-x32 libc6-i386 libc6-x32 libx32asan4 libx32atomic1 libx32cilkrts5 libx32gcc-7-dev;
 sudo apt-get install -y libx32gomp1 libx32itm1 libx32quadmath0 libx32stdc++-7-dev libx32stdc++6 libx32ubsan0;
 
-
-
 # Failed on 21.01, 20.04, and 18.04
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 86B72ED9;
 sudo add-apt-repository -y "deb [arch=amd64] https://pkg.mxe.cc/repos/apt `lsb_release -sc` main";
@@ -129,7 +126,7 @@ sudo apt-get remove -y mxe-{i686,x86-64}-w64-mingw32.{static,shared}; sudo apt a
 
 Fail2ban should be on all Linux distributions.
 
-```
+```bash
 if [ ! -f /etc/fail2ban/jail.local ]; then
     sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local;
     echo "bantime = 3666h\n maxretry = 3\nignoreip = 127.0.0.1/8" | sudo tee -a "/etc/fail2ban/jail.local" > /dev/null;
