@@ -109,19 +109,6 @@ sudo apt-get install -y lib32gomp1 lib32itm1 lib32mpx2 lib32quadmath0 lib32stdc+
 sudo apt-get install -y libc6-dev-i386 libc6-dev-x32 libc6-i386 libc6-x32 libx32asan4 libx32atomic1 libx32cilkrts5 libx32gcc-7-dev;
 sudo apt-get install -y libx32gomp1 libx32itm1 libx32quadmath0 libx32stdc++-7-dev libx32stdc++6 libx32ubsan0;
 
-# Failed on 21.01, 20.04, and 18.04
-sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 86B72ED9;
-sudo add-apt-repository -y "deb [arch=amd64] https://pkg.mxe.cc/repos/apt `lsb_release -sc` main";
-sudo apt-get update -y && sudo apt-get upgrade -y;
-sudo apt autoremove;
-
-apt-cache search 'mxe.*sdl_net';
-sudo apt-get install mxe-{i686,x86-64}-w64-mingw32.{static,shared};
-PATH=/usr/lib/mxe/usr/bin:$PATH; 
-x86_64-w64-mingw32.static-gcc --version
-# To removed it
-sudo apt-get remove -y mxe-{i686,x86-64}-w64-mingw32.{static,shared}; sudo apt autoremove -y;
-
 ```
 
 Fail2ban should be on all Linux distributions.
