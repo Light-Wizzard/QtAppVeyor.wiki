@@ -32,16 +32,24 @@ at some point, this will get fixed.
 
 ```bash
 Arch Linux
-sudo pacman --noconfirm --needed -S base base-devel multilib-devel cmake make pkg-config wget gperf icu harfbuzz harfbuzz-icu mesa lib32-mesa;
-sudo pacman --noconfirm --needed -S gcc autoconf automake make cmake ruby perl glibc lib32-glibc libc++ autoconf bison flex autogen git texinfo bash zlib;
-sudo pacman --noconfirm --needed -S net-tools inetutils git lib32-openssl openssl clang lib32-clang llvm ninja python patch scons sed shellcheck;
-sudo pacman --noconfirm --needed -S gcc autoconf automake net-tools inetutils doxygen gettext libtool libtiff zlib gd graphicsmagick;
-sudo pacman --noconfirm --needed -S yasm fontconfig freetype2 lib32-fontconfig lib32-freetype2 xorg-fonts-type1 p7zip unzip zip lzip bzip2;
-sudo pacman --noconfirm --needed -S mingw-w64-binutils mingw-w64-crt mingw-w64-gcc mingw-w64-headers mingw-w64-winpthreads autoconf-archive libdatrie;
-sudo pacman --noconfirm --needed -S base-devel mono mono-tools xterm wine-staging playonlinux winetricks wine-gecko wine-mono zenity unixodbc wine-nine;
-yay --noconfirm --needed -S mingw-w64-libdatrie mingw-w64-configure mingw-w64-bzip2 mingw-w64-zlib fail2ban rsync cppcheck tidy npm;
+sudo pacman --noconfirm --needed -S base base-devel multilib-devel cmake make pkg-config wget gperf;
+sudo pacman --noconfirm --needed -S icu harfbuzz harfbuzz-icu mesa lib32-mesa;
+sudo pacman --noconfirm --needed -S gcc autoconf automake make cmake ruby perl glibc lib32-glibc libc++;
+sudo pacman --noconfirm --needed -S autoconf bison flex autogen git texinfo bash zlib;
+sudo pacman --noconfirm --needed -S net-tools inetutils git lib32-openssl openssl clang lib32-clang llvm;
+sudo pacman --noconfirm --needed -S ninja python patch scons sed shellcheck libtiff zlib gd graphicsmagick;
+sudo pacman --noconfirm --needed -S gcc autoconf automake net-tools inetutils doxygen gettext libtool;
+sudo pacman --noconfirm --needed -S yasm fontconfig freetype2 lib32-fontconfig lib32-freetype2;
+sudo pacman --noconfirm --needed -S xorg-fonts-type1 p7zip unzip zip lzip bzip2;
+sudo pacman --noconfirm --needed -S mingw-w64-binutils mingw-w64-crt mingw-w64-gcc mingw-w64-headers; 
+sudo pacman --noconfirm --needed -S mingw-w64-winpthreads autoconf-archive libdatrie;
+sudo pacman --noconfirm --needed -S base-devel mono mono-tools xterm wine-staging playonlinux winetricks;
+sudo pacman --noconfirm --needed -S wine-gecko wine-mono zenity unixodbc wine-nine;
+yay --noconfirm --needed -S mingw-w64-libdatrie mingw-w64-configure mingw-w64-bzip2 mingw-w64-zlib;
+yay --noconfirm --needed -S fail2ban rsync cppcheck tidy npm;
 sudo winetricks --self-update;
-yay --noconfirm --needed -S q4wine dxvk-bin mono-basic wineasio wine-installer wine-browser-installer wine-libusb-git wine-mono-gecko-version-fix;
+yay --noconfirm --needed -S q4wine dxvk-bin mono-basic wineasio wine-installer wine-browser-installer;
+yay --noconfirm --needed -S wine-libusb-git wine-mono-gecko-version-fix;
 regsvr32 wineasio.dll;
 wine64 regsvr32 wineasio.dll;
 
@@ -79,16 +87,19 @@ and it fails on 20.04, I will test it on 18.04.
 
 ```bash
 # Note: I have seen "bash: - : invalid option" on Ubuntu 20.04, but it still runs the commands, run the below.
-if [ ! -f ~/.bash_aliases ]; then touch ~/.bash_aliases; fi; echo "alias python=python2;" >> ~/.bash_aliases; alias python=python3;
+if [ ! -f ~/.bash_aliases ]; then touch ~/.bash_aliases; fi; 
+echo "alias python=python2;" >> ~/.bash_aliases; alias python=python3;
 if [ -f /usr/bin/python2 ]; then sudo ln -s /usr/bin/python2 /usr/bin/python; fi
 or
-if [ ! -f ~/.bash_aliases ]; then touch ~/.bash_aliases; fi; echo "alias python=python3;" >> ~/.bash_aliases; alias python=python3;
+if [ ! -f ~/.bash_aliases ]; then touch ~/.bash_aliases; fi; 
+echo "alias python=python3;" >> ~/.bash_aliases; alias python=python3;
 if [ -f /usr/bin/python3 ]; then sudo ln -s /usr/bin/python3 /usr/bin/python; fi
 
 # FIXME
 sudo apt-get install -y qt5-default
 
-sudo apt-get install -y software-properties-common lsb-release build-essential libfontconfig1 mesa-common-dev libglu1-mesa-dev checkinstall check wine;
+sudo apt-get install -y software-properties-common lsb-release build-essential libfontconfig1;
+sudo apt-get install -y mesa-common-dev libglu1-mesa-dev checkinstall check wine;
 
 # 20 and above
 sudo apt-get install -y wine;
@@ -99,14 +110,16 @@ sudo apt-get install -y wine-stable;
 sudo apt-get install -y python-dev;
 # python 3
 sudo apt-get install -y python3 python-dev python3-dev;
-sudo apt-get install -y libxml2-dev libxslt1-dev zlib1g-dev python-pip;
-sudo apt-get install -y autoconf automake autopoint bash bison bzip2 flex gcc g++ gettext gperf openssl git binutils cmake make intltool libtool lzip;
-sudo apt-get install -y p7zip-full patch perl ruby unzip wget cmake-doc ninja-build;
-sudo apt-get install -y libffi-dev libltdl-dev libssl-dev libxml-parser-perl pkg-config scons sed xz-utils libgdk-pixbuf2.0-0 libtool-bin;
+sudo apt-get install -y libxml2-dev libxslt1-dev zlib1g-dev python-pip xz-utils libgdk-pixbuf2.0-0;
+sudo apt-get install -y autoconf automake autopoint bash bison bzip2 flex gcc g++ gettext gperf;
+sudo apt-get install -y openssl git binutils cmake make intltool libtool lzip libtool-bin;
+sudo apt-get install -y p7zip-full patch perl ruby unzip wget cmake-doc ninja-build libx32gcc-7-dev;
+sudo apt-get install -y libffi-dev libltdl-dev libssl-dev libxml-parser-perl pkg-config scons sed; 
 sudo apt-get install -y g++-multilib libc6-dev-i386 clang fail2ban rsync cppcheck tidy npm;
-sudo apt-get install -y g++-7-multilib g++-multilib gcc-7-multilib gcc-multilib lib32asan4 lib32atomic1 lib32cilkrts5 lib32gcc-7-dev lib32gcc1;
-sudo apt-get install -y lib32gomp1 lib32itm1 lib32mpx2 lib32quadmath0 lib32stdc++-7-dev lib32stdc++6 lib32ubsan0;
-sudo apt-get install -y libc6-dev-i386 libc6-dev-x32 libc6-i386 libc6-x32 libx32asan4 libx32atomic1 libx32cilkrts5 libx32gcc-7-dev;
+sudo apt-get install -y g++-7-multilib g++-multilib gcc-7-multilib gcc-multilib lib32asan4;
+sudo apt-get install -y lib32atomic1 lib32cilkrts5 lib32gcc-7-dev lib32gcc1 lib32stdc++6 lib32ubsan0;
+sudo apt-get install -y lib32gomp1 lib32itm1 lib32mpx2 lib32quadmath0 lib32stdc++-7-dev libx32cilkrts5; 
+sudo apt-get install -y libc6-dev-i386 libc6-dev-x32 libc6-i386 libc6-x32 libx32asan4 libx32atomic1;  
 sudo apt-get install -y libx32gomp1 libx32itm1 libx32quadmath0 libx32stdc++-7-dev libx32stdc++6 libx32ubsan0;
 
 ```
