@@ -134,6 +134,8 @@ supermin patch may or may not be required, and I am not sure if it is required f
 but it is required for the Virual Machine Manager:
 
 ```bash
+# Make sure you can run KVM on your machine
+sudo dmesg | grep DMAR | grep "DMAR: IOMMU enabled";
 if ! sudo libguestfs-test-tool; then 
     if cd "${TheWorkSpace}"; then
         git clone https://github.com/jeonsi/arch_supermin_patch.git;
@@ -204,6 +206,7 @@ sudo systemctl start virtlogd.socket || { sudo systemctl restart virtlogd.socket
 sudo systemctl enable virtlogd.socket; sudo systemctl status virtlogd.socket;
 sudo systemctl start libvirtd.service || { sudo systemctl restart libvirtd.service; } && { sudo systemctl status libvirtd.service; }
 virsh net-start default;
+sudo virsh net-start default;
 sudo cp -rv /etc/libvirt/libvirt.conf ~/.config/libvirt/ && sudo chown ${USER}:kvm ~/.config/libvirt/libvirt.conf
 sudo systemctl start virtlogd.socket || { sudo systemctl restart virtlogd.socket; } && { sudo systemctl status virtlogd.socket; } 
 sudo systemctl start libvirtd.service || { sudo systemctl restart libvirtd.service; } && { sudo systemctl status libvirtd.service; }
