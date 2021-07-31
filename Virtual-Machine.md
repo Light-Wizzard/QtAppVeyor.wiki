@@ -68,11 +68,76 @@ For development with VM, I would rather have it all on a separate hard drive, th
 if you take a hard drive and format it for ex4, and then mount it at runtime like this:
 
 ```bash
+sudo pacman --noconfirm -R playonlinux;
+sudo pacman --noconfirm -R gnu-netcat; 
+sudo pacman --noconfirm --needed -S openbsd-netcat;
+sudo pacman --noconfirm --needed -S playonlinux;
+sudo pacman --needed -S ebtables;
+# fail2ban iproute2 systemd ufw
+sudo pacman --noconfirm --needed -S dhclient dnsmasq dmidecode bridge-utils vde2 libguestfs spice-protocol packagekit kexec-tools fmt;
+sudo pacman --noconfirm --needed -S qemu qemu-arch-extra qemu-block-gluster qemu-block-iscsi qemu-block-rbd qemu-guest-agent; 
+sudo pacman --noconfirm --needed -S libvirt virt-viewer virt-manager virt-install extra/edk2-ovmf;
+sudo pacman --noconfirm --needed -S vagrant spice-vdagent xf86-video-qxl edk2-armvirt libvirt-python libvirt-storage-rbd;
+sudo pacman --noconfirm --needed -S libvirt-dbus libvirt-storage-gluster cockpit cockpit-machines;
+yay --noconfirm --needed -S vagrant-libvirt virt-backup virtio-win qt-virt-manager;
+yay --noconfirm --needed -S spice-guest-tools-windows;
+
+```
+
+Now we need to modify grub:
+
+```bash
+# Edit line 
+# GRUB_CMDLINE_LINUX_DEFAULT=quiet
+# to ensure intel_iommu=on is in it
+# GRUB_CMDLINE_LINUX_DEFAULT=quiet intel_iommu=on
+sudo gedit /etc/default/grub;
+sudo grub-mkconfig -o /boot/grub/grub.cfg;
+# Reboot to take effect
+```
+
+supermin:
+
+```bash
+if ! sudo libguestfs-test-tool; then 
+    if cd "${TheWorkSpace}"; then
+        git clone https://github.com/jeonsi/arch_supermin_patch.git;
+        if cd "${TheWorkSpace}arch_supermin_patch"; then
+            sudo pacman --noconfirm -Syu patch pkg-config;
+            makepkg -si;
+        fi
+        if ! sudo libguestfs-test-tool; then echo "Failed libguestfs-test-tool"; fi
+    fi
+fi
+
+
+```
+
+libvirt configuration file:
+
+```bash
+mkdir -p ~/.config/libvirt;
+if [ -f /etc/libvirt/libvirt.conf ]; then
+    if [ ! -f ~/.config/libvirt/libvirt.conf ]; then
+        sudo cp -rv /etc/libvirt/libvirt.conf ~/.config/libvirt/ && sudo chown "${USER}":"${USER}" ~/.config/libvirt/libvirt.conf;
+    fi
+else
+    echo "Failed /etc/libvirt/libvirt.conf";
+fi
+
+```
+
+The best way to store Virtual Machine Cow files is on a separate hard drive,
+this is not so easy using the GUI, so I will not use it, instead, I will use the Command line:
+
+```bash
 UUID=ef60681c-e11d-4f8b-9707-571a18b8354a /media/KvmStorage ext4 defaults,noatime 0 2
 
 ```
 
-You will have to modify the setting for ram, size, and vcpus, I make a folder called Linux to hold all my Linux iso files, then run this command to create a VM, and the command below it to start and pull up the viewer.
+You will have to modify the setting for the ram, size, and for "vcpus", giving it under half your threads, 
+I make a folder called Linux to hold all my Linux iso files, 
+then run this command to create a VM, and the command below it to start and pull up the viewer.
 
 ```bash
 virt-install --name Ubuntu-Mate-Cinnamon-Hirsute-21_04 --ram 12048 --disk path=/media/KvmStorage/Cows/images/Ubuntu-Mate-Cinnamon-Hirsute-21_04.qcow2,size=125 --vcpus 9 --os-type linux --os-variant generic --console pty,target_type=serial --cdrom /media/KvmStorage/Linux/ubuntu-mate-21.04-Hirsute-desktop-amd64.iso
