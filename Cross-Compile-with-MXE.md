@@ -75,3 +75,20 @@ make cleanup-style
 
 ```
 
+I had no luck with the repository.
+
+```
+# Failed on 21.01, 20.04, and 18.04
+sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 86B72ED9;
+sudo add-apt-repository -y "deb [arch=amd64] https://pkg.mxe.cc/repos/apt `lsb_release -sc` main";
+sudo apt-get update -y && sudo apt-get upgrade -y;
+sudo apt autoremove;
+
+apt-cache search 'mxe.*sdl_net';
+sudo apt-get install mxe-{i686,x86-64}-w64-mingw32.{static,shared};
+PATH=/usr/lib/mxe/usr/bin:$PATH; 
+x86_64-w64-mingw32.static-gcc --version
+# To removed it
+sudo apt-get remove -y mxe-{i686,x86-64}-w64-mingw32.{static,shared}; sudo apt autoremove -y;
+
+```
