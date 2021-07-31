@@ -60,8 +60,27 @@ yay --noconfirm --needed -S mingw-w64-harfbuzz;
 yay --noconfirm --needed -S mingw-w64-freetype2;
 yay --noconfirm --needed -S mingw-w64-qt5-base
 yay --noconfirm --needed -S mingw-w64-boost;
+
 ```
 
+# virsh
+For development with VM, I would rather have it all on a separate hard drive, this makes it easier to manage,
+if you take a hard drive and format it for ex4, and then mount it at runtime like this:
+
+```bash
+UUID=ef60681c-e11d-4f8b-9707-571a18b8354a /media/KvmStorage ext4 defaults,noatime 0 2
+
+```
+
+You will have to modify the setting for ram, size, and vcpus, I make a folder called Linux to hold all my Linux iso files, then run this command to create a VM, and the command below it to start and pull up the viewer.
+
+```bash
+virt-install --name Ubuntu-Mate-Cinnamon-Hirsute-21_04 --ram 12048 --disk path=/media/KvmStorage/Cows/images/Ubuntu-Mate-Cinnamon-Hirsute-21_04.qcow2,size=125 --vcpus 9 --os-type linux --os-variant generic --console pty,target_type=serial --cdrom /media/KvmStorage/Linux/ubuntu-mate-21.04-Hirsute-desktop-amd64.iso
+
+virsh start Ubuntu-Mate-Cinnamon-Hirsute-21_04 && virt-viewer -w Ubuntu-Mate-Cinnamon-Hirsute-21_04
+```
+
+# Ubuntu
 For testing Ubuntu, I used Mate, then upgraded it to Cinnamon, using KVM on Arch Linux Manjaro.
 
 * New Hirsute Hippo 20.10 [https://ubuntu-mate.org/download/amd64/hirsute/](https://ubuntu-mate.org/download/amd64/hirsute/)
