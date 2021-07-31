@@ -55,7 +55,7 @@ at some point, this will get fixed.
 ```bash
 Arch Linux
 sudo pacman --noconfirm --needed -S base base-devel multilib-devel cmake make pkg-config wget gperf;
-sudo pacman --noconfirm --needed -S icu harfbuzz harfbuzz-icu mesa lib32-mesa;
+sudo pacman --noconfirm --needed -S icu harfbuzz harfbuzz-icu mesa lib32-mesa gedit;
 sudo pacman --noconfirm --needed -S gcc autoconf automake make cmake ruby perl glibc lib32-glibc libc++;
 sudo pacman --noconfirm --needed -S autoconf bison flex autogen git texinfo bash zlib;
 sudo pacman --noconfirm --needed -S net-tools inetutils git lib32-openssl openssl clang lib32-clang llvm;
@@ -213,11 +213,17 @@ sudo systemctl start libvirtd.service || { sudo systemctl restart libvirtd.servi
 ```
 
 The best way to store Virtual Machine Cow files is on a separate hard drive,
-this is not so easy using the GUI, so I will not use it, instead, I will use the Command line:
+this way if anything goes wrong, you have nothing to lose but your VM,
+this is not so easy using the GUI, so I will not use it, instead, I will use the Command line,
+and taking a blank formated hard drive in the ex4 format, 
+just put in your UUI and reboot or sudo mount -a.
 
 ```bash
-UUID=ef60681c-e11d-4f8b-9707-571a18b8354a /media/KvmStorage ext4 defaults,noatime 0 2
-
+# run this and replace your YOUR_UID, then put this in your /etc/fstab file
+sudo /sbin/blkid
+UUID=YOUR_UID /media/KvmStorage ext4 defaults,noatime 0 2
+sudo gedit /etc/fstab;
+sudo mount -a;
 ```
 
 You will have to modify the setting for the ram, size, and for "vcpus", giving it under half your threads, 
