@@ -89,8 +89,8 @@ Fail2ban should be on all Linux distributions.
 
 ```bash
 if [ ! -f /etc/fail2ban/jail.local ]; then
-    sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local;
-    echo "bantime = 3666h\n maxretry = 3\nignoreip = 127.0.0.1/8" | sudo tee -a "/etc/fail2ban/jail.local" > /dev/null;
+  sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local;
+  echo "bantime = 3666h\n maxretry = 3\nignoreip = 127.0.0.1/8" | sudo tee -a "/etc/fail2ban/jail.local" > /dev/null;
 fi
 sudo systemctl start fail2ban || sudo systemctl restart fail2ban;
 sudo systemctl status fail2ban;
@@ -151,9 +151,9 @@ libvirt configuration file:
 ```bash
 mkdir -p ~/.config/libvirt;
 if [ -f /etc/libvirt/libvirt.conf ]; then
-    if [ ! -f ~/.config/libvirt/libvirt.conf ]; then
-        sudo cp -rv /etc/libvirt/libvirt.conf ~/.config/libvirt/ && sudo chown "${USER}":"${USER}" ~/.config/libvirt/libvirt.conf;
-    fi
+  if [ ! -f ~/.config/libvirt/libvirt.conf ]; then
+    sudo cp -rv /etc/libvirt/libvirt.conf ~/.config/libvirt/ && sudo chown "${USER}":"${USER}" ~/.config/libvirt/libvirt.conf;
+  fi
 else
     echo "Failed /etc/libvirt/libvirt.conf";
 fi
@@ -230,7 +230,7 @@ declare MY_KVM_VCPU; MY_KVM_VCPU="9";
 declare MY_KVM_OS_TYPE; MY_KVM_OS_TYPE="linux"; 
 declare MY_KVM_OS_VARIANT; MY_KVM_OS_VARIANT="generic"; 
 declare MY_KVM_ISO_IMAGE; MY_KVM_ISO_IMAGE="/media/KvmStorage/Linux/ubuntu-mate-21.04-Hirsute-desktop-amd64.iso"; 
-virt-install --name "$MY_KVM_NAME"  --ram "$MY_KVM_RAM" --disk path="$MY_KVM_COW_PATH",size="$MY_KVM_SIZE_GB" --vcpus "$MY_KVM_VCPU" --os-type "$MY_KVM_OS_TYPE" --os-variant "$MY_KVM_OS_VARIANT" --console pty,target_type=serial --cdrom "$MY_KVM_ISO_IMAGE";
+virt-install --name "$MY_KVM_NAME" --ram "$MY_KVM_RAM" --disk path="$MY_KVM_COW_PATH",size="$MY_KVM_SIZE_GB" --vcpus "$MY_KVM_VCPU" --os-type "$MY_KVM_OS_TYPE" --os-variant "$MY_KVM_OS_VARIANT" --console pty,target_type=serial --cdrom "$MY_KVM_ISO_IMAGE";
 ```
 This is how you start it, it will leave an open terminal that I normally move to another workspace.
 
