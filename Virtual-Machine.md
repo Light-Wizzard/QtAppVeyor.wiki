@@ -85,6 +85,18 @@ yay --noconfirm --needed -S mingw-w64-boost;
 
 ```
 
+Fail2ban should be on all Linux distributions.
+
+```bash
+if [ ! -f /etc/fail2ban/jail.local ]; then
+    sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local;
+    echo "bantime = 3666h\n maxretry = 3\nignoreip = 127.0.0.1/8" | sudo tee -a "/etc/fail2ban/jail.local" > /dev/null;
+fi
+sudo systemctl start fail2ban || sudo systemctl restart fail2ban;
+sudo systemctl status fail2ban;
+sudo systemctl enable fail2ban;
+```
+
 # virsh
 For development with VM, I would rather have it all on a separate hard drive, this makes it easier to manage,
 if you take a hard drive and format it for ex4, and then mount it at runtime like this:
@@ -95,11 +107,11 @@ sudo pacman --noconfirm -R gnu-netcat;
 sudo pacman --noconfirm --needed -S openbsd-netcat;
 sudo pacman --noconfirm --needed -S playonlinux;
 sudo pacman --needed -S ebtables;
-# fail2ban iproute2 systemd ufw
-sudo pacman --noconfirm --needed -S dhclient dnsmasq dmidecode bridge-utils vde2 libguestfs spice-protocol packagekit kexec-tools fmt;
-sudo pacman --noconfirm --needed -S qemu qemu-arch-extra qemu-block-gluster qemu-block-iscsi qemu-block-rbd qemu-guest-agent; 
+sudo pacman --noconfirm --needed -S dhclient dnsmasq dmidecode bridge-utils vde2 libguestfs spice-protocol;
+sudo pacman --noconfirm --needed -S qemu qemu-arch-extra qemu-block-gluster qemu-block-iscsi qemu-block-rbd;
+sudo pacman --noconfirm --needed -S packagekit kexec-tools fmt qemu-guest-agent libvirt-storage-rbd;
 sudo pacman --noconfirm --needed -S libvirt virt-viewer virt-manager virt-install extra/edk2-ovmf;
-sudo pacman --noconfirm --needed -S vagrant spice-vdagent xf86-video-qxl edk2-armvirt libvirt-python libvirt-storage-rbd;
+sudo pacman --noconfirm --needed -S vagrant spice-vdagent xf86-video-qxl edk2-armvirt libvirt-python; 
 sudo pacman --noconfirm --needed -S libvirt-dbus libvirt-storage-gluster cockpit cockpit-machines;
 yay --noconfirm --needed -S vagrant-libvirt virt-backup virtio-win qt-virt-manager;
 yay --noconfirm --needed -S spice-guest-tools-windows;
@@ -292,14 +304,3 @@ sudo apt-get install -y libx32gomp1 libx32itm1 libx32quadmath0 libx32stdc++-7-de
 
 ```
 
-Fail2ban should be on all Linux distributions.
-
-```bash
-if [ ! -f /etc/fail2ban/jail.local ]; then
-    sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local;
-    echo "bantime = 3666h\n maxretry = 3\nignoreip = 127.0.0.1/8" | sudo tee -a "/etc/fail2ban/jail.local" > /dev/null;
-fi
-sudo systemctl start fail2ban || sudo systemctl restart fail2ban;
-sudo systemctl status fail2ban;
-sudo systemctl enable fail2ban;
-```
