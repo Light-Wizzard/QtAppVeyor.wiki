@@ -26,8 +26,30 @@ I will now cover my basic installation on Arch Linux Manjaro,
 the reason I use it is simple, 
 it is a rolling distribution that has bleeding-edge software packages.
 
-Currently, I did not get this to install on Arch Linux Manjaro, 
-due to a failure in mingw-w64-libthai which is required by mingw-w64-harfbuzz,
+# Operating System (OS)
+What OS you use is up to you,
+but to ensure we are set up the same,
+I must show you what needs to be installed,
+and currently, this will only cover Arch Linux Manjaro,
+so if you do not use it, nor care to,
+just ensure the packages are installed,
+and if you use KVM, you might know all this,
+and have it configured,
+but I will not be using the Virtual Machine Manager GUI,
+I will use the command line,
+this will give you a different experience if you have never used Virish.
+
+I define a few variables in my scripts, the Workspace is one:
+
+```bash
+# change the Root Folder to where you want all the GitHub, and Projects to go.
+declare ThisRoofFolder; ThisRoofFolder="${HOME}";    
+declare TheWorkSpace; TheWorkSpace="${ThisRoofFolder}/workspace/";    
+```
+
+Note that I cannot get all the tools installed on Arch Linux Manjaro at this time,
+some that will deal with MXE, 
+this is due to a failure in mingw-w64-libthai which is required by mingw-w64-harfbuzz,
 at some point, this will get fixed.
 
 ```bash
@@ -96,7 +118,8 @@ sudo grub-mkconfig -o /boot/grub/grub.cfg;
 # Reboot to take effect
 ```
 
-supermin:
+supermin patch may or may not be required, and I am not sure if it is required for virish command line,
+but it is required for the Virual Machine Manager:
 
 ```bash
 if ! sudo libguestfs-test-tool; then 
@@ -109,8 +132,6 @@ if ! sudo libguestfs-test-tool; then
         if ! sudo libguestfs-test-tool; then echo "Failed libguestfs-test-tool"; fi
     fi
 fi
-
-
 ```
 
 libvirt configuration file:
@@ -125,6 +146,55 @@ else
     echo "Failed /etc/libvirt/libvirt.conf";
 fi
 
+gedit ~/.config/libvirt/libvirt.conf;
+if [ ! -f /etc/polkit-1/rules.d/50-libvirt.rules ]; then sudo touch /etc/polkit-1/rules.d/50-libvirt.rules; fi
+
+# Copy the text below and ensure it is in the config file:
+
+sudo gedit /etc/polkit-1/rules.d/50-libvirt.rules;
+```
+
+```bash
+/* Allow users in wheel group to manage the libvirt daemon without authentication */
+polkit.addRule(function(action, subject) {
+    if (action.id == 'org.libvirt.unix.manage' && subject.isInGroup('wheel')) {
+            return polkit.Result.YES;
+    }
+});
+```
+Make sure you are in the libvirt group
+
+```bash
+sudo usermod -a -G libvirt "$(whoami)";
+    
+add_user_2_group "libvirt";
+```
+
+```bash
+sudo modprobe -r kvm_intel;
+sudo modprobe kvm_intel nested=1;
+```
+
+```bash
+systool -m kvm_intel -v | grep nested  
+# if should look like this:
+# nested              = "Y"
+# nested_early_check  = "N"
+cat /sys/module/kvm_intel/parameters/nested 
+# should say "Y"
+
+vagrant plugin install vagrant-libvirt vagrant-share;
+pip3 install virt-backup
+sudo systemctl start libvirtd.service || { sudo systemctl restart libvirtd.service; } && { sudo systemctl status libvirtd.service; }
+sudo systemctl enable libvirtd.service; sudo systemctl status libvirtd.service;
+sudo systemctl start libvirtd.service || { sudo systemctl restart libvirtd.service; } && { sudo systemctl status libvirtd.service; }
+sudo systemctl start virtlogd.socket || { sudo systemctl restart virtlogd.socket; } && { sudo systemctl status virtlogd.socket; } 
+sudo systemctl enable virtlogd.socket; sudo systemctl status virtlogd.socket;
+sudo systemctl start libvirtd.service || { sudo systemctl restart libvirtd.service; } && { sudo systemctl status libvirtd.service; }
+virsh net-start default;
+sudo cp -rv /etc/libvirt/libvirt.conf ~/.config/libvirt/ && sudo chown ${USER}:kvm ~/.config/libvirt/libvirt.conf
+sudo systemctl start virtlogd.socket || { sudo systemctl restart virtlogd.socket; } && { sudo systemctl status virtlogd.socket; } 
+sudo systemctl start libvirtd.service || { sudo systemctl restart libvirtd.service; } && { sudo systemctl status libvirtd.service; }
 ```
 
 The best way to store Virtual Machine Cow files is on a separate hard drive,
@@ -140,9 +210,23 @@ I make a folder called Linux to hold all my Linux iso files,
 then run this command to create a VM, and the command below it to start and pull up the viewer.
 
 ```bash
-virt-install --name Ubuntu-Mate-Cinnamon-Hirsute-21_04 --ram 12048 --disk path=/media/KvmStorage/Cows/images/Ubuntu-Mate-Cinnamon-Hirsute-21_04.qcow2,size=125 --vcpus 9 --os-type linux --os-variant generic --console pty,target_type=serial --cdrom /media/KvmStorage/Linux/ubuntu-mate-21.04-Hirsute-desktop-amd64.iso
+declare MY_KVM_NAME; MY_KVM_NAME="Ubuntu-Mate-Cinnamon-Hirsute-21_04";
+declare MY_KVM_RAM; MY_KVM_RAM="12048";
+declare MY_KVM_COW_PATH; MY_KVM_COW_PATH="/media/KvmStorage/Cows/images/Ubuntu-Mate-Cinnamon-Hirsute-21_04.qcow2";
+declare MY_KVM_SIZE_GB; MY_KVM_SIZE_GB="333";
+declare MY_KVM_VCPU; MY_KVM_VCPU="9";
+declare MY_KVM_OS_TYPE; MY_KVM_OS_TYPE="linux"; 
+declare MY_KVM_OS_VARIANT; MY_KVM_OS_VARIANT="generic"; 
+declare MY_KVM_ISO_IMAGE; MY_KVM_ISO_IMAGE="/media/KvmStorage/Linux/ubuntu-mate-21.04-Hirsute-desktop-amd64.iso"; 
+virt-install --name "$MY_KVM_NAME"  --ram "$MY_KVM_RAM" --disk path="$MY_KVM_COW_PATH",size="$MY_KVM_SIZE_GB" --vcpus "$MY_KVM_VCPU" --os-type "$MY_KVM_OS_TYPE" --os-variant "$MY_KVM_OS_VARIANT" --console pty,target_type=serial --cdrom "$MY_KVM_ISO_IMAGE";
+```
+This is how you start it, it will leave an open terminal that I normally move to another workspace.
 
+```bash
 virsh start Ubuntu-Mate-Cinnamon-Hirsute-21_04 && virt-viewer -w Ubuntu-Mate-Cinnamon-Hirsute-21_04
+```
+
+```bash
 ```
 
 # Ubuntu
