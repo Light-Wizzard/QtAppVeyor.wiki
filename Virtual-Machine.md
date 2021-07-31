@@ -246,9 +246,7 @@ This is how you start it, it will leave an open terminal that I normally move to
 ```bash
 virsh start Ubuntu-Mate-Cinnamon-Hirsute-21_04 && virt-viewer -w Ubuntu-Mate-Cinnamon-Hirsute-21_04
 ```
-
-```bash
-```
+I included my installation scripts in the extras folder, so you can see everything I install on my computer.
 
 # Ubuntu
 For testing Ubuntu, I used Mate, then upgraded it to Cinnamon, using KVM on Arch Linux Manjaro.
