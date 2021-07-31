@@ -153,11 +153,11 @@ libvirt configuration file:
 ```bash
 mkdir -p ~/.config/libvirt;
 if [ -f /etc/libvirt/libvirt.conf ]; then
-  if [ ! -f ~/.config/libvirt/libvirt.conf ]; then
-    sudo cp -rv /etc/libvirt/libvirt.conf ~/.config/libvirt/ && sudo chown "${USER}":"${USER}" ~/.config/libvirt/libvirt.conf;
-  fi
+ if [ ! -f ~/.config/libvirt/libvirt.conf ]; then
+   sudo cp -rv /etc/libvirt/libvirt.conf ~/.config/libvirt/ && sudo chown "${USER}":"${USER}" ~/.config/libvirt/libvirt.conf;
+ fi
 else
-    echo "Failed /etc/libvirt/libvirt.conf";
+ echo "Failed /etc/libvirt/libvirt.conf";
 fi
 
 gedit ~/.config/libvirt/libvirt.conf;
