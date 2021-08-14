@@ -256,13 +256,13 @@ For testing Ubuntu, I used Mate, then upgraded it to Cinnamon, using KVM on Arch
 * LTS Bionic Beaver 18.04 [https://releases.ubuntu-mate.org/bionic/](https://releases.ubuntu-mate.org/bionic/)
 
 ```bash
-# Add Cinnamon, and remember to change to it on login, the icon to the upper right.
-
-sudo apt install -y cinnamon-desktop-environment lightdm
-
 # Ubuntu KVM Guest
 
 sudo apt install -y qemu-guest-agent spice-vdagent
+
+# Add Cinnamon, and remember to change to it on login, the icon to the upper right.
+
+sudo apt install -y cinnamon-desktop-environment lightdm
 
 ```
 
