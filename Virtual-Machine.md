@@ -309,6 +309,8 @@ sudo apt-get install -y lib32gomp1 lib32itm1 lib32mpx2 lib32quadmath0 lib32stdc+
 sudo apt-get install -y libc6-dev-i386 libc6-dev-x32 libc6-i386 libc6-x32 libx32asan4 libx32atomic1;  
 sudo apt-get install -y libx32gomp1 libx32itm1 libx32quadmath0 libx32stdc++-7-dev libx32stdc++6 libx32ubsan0;
 sudo apt-get install -y libhdf5-dev doxygen doxygen-latex texlive-full libopenexr-dev libpcl-dev lmodern;
+sudo apt-get install -y texlive-latex-base texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra;
+sudo apt-get install -y doxygen-gui doxygen-doc perl-tk default-jdk;
 
 sudo apt update -y && sudo apt upgrade -y && sudo apt full-upgrade -y && sudo apt autoremove -y;
 ```
